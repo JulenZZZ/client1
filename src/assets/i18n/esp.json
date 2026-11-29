@@ -73,6 +73,11 @@
         "messageErr": "Escribe un mensaje",
         "send": "Enviar mensaje",
         "city": "Cracovia, Polonia",
-        "madeBy": "Hecho por"
+        "madeBy": "Hecho por",
+        "sending": "Enviando…",
+        "successTitle": "Mensaje enviado",
+        "successText": "¡Gracias! Te responderé lo antes posible.",
+        "errorTitle": "No se pudo enviar el mensaje",
+        "errorText": "Inténtalo de nuevo en un momento o escríbeme directamente por WhatsApp (+48 795 496 333) o a rimf922@gmail.com."
     }
 }

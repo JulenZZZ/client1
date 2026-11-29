@@ -9,7 +9,7 @@ import { routeConfig } from './app/app.routes';
 
 export function createTranslateLoader(http: HttpClient) {
   // "?v=" evita que el navegador use traducciones antiguas en caché: súbelo al añadir claves nuevas
-  return new TranslateHttpLoader(http, './assets/i18n/', '.json?v=2');
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json?v=3');
 }
 
 /**

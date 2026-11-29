@@ -70,6 +70,11 @@
         "messageErr": "Please enter a message",
         "send": "Send message",
         "city": "Kraków, Poland",
-        "madeBy": "Made by"
+        "madeBy": "Made by",
+        "sending": "Sending…",
+        "successTitle": "Message sent",
+        "successText": "Thank you! I will get back to you as soon as possible.",
+        "errorTitle": "Your message could not be sent",
+        "errorText": "Please try again in a moment, or contact me directly on WhatsApp (+48 795 496 333) or at rimf922@gmail.com."
     }
 }

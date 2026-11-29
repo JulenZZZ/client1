@@ -69,6 +69,11 @@
         "messageErr": "Napisz wiadomość",
         "send": "Wyślij wiadomość",
         "city": "Kraków, Polska",
-        "madeBy": "Wykonanie"
+        "madeBy": "Wykonanie",
+        "sending": "Wysyłanie…",
+        "successTitle": "Wiadomość wysłana",
+        "successText": "Dziękuję! Odpowiem najszybciej jak to możliwe.",
+        "errorTitle": "Nie udało się wysłać wiadomości",
+        "errorText": "Spróbuj ponownie za chwilę albo napisz bezpośrednio na WhatsApp (+48 795 496 333) lub e-mail rimf922@gmail.com."
     }
 }

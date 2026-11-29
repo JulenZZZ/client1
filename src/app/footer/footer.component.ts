@@ -17,6 +17,7 @@ export class FooterComponent{
     title='footer-component';
     emailForm!: FormGroup;
     year = new Date().getFullYear();
+    sending = false;
 
     /** El campo se marca en rojo solo después de que el usuario lo haya tocado. */
     invalid(name: string): boolean {
@@ -24,7 +25,7 @@ export class FooterComponent{
       return !!c && c.invalid && c.touched;
     }
     
-    constructor(private emailService: EmailService) {}
+    constructor(private emailService: EmailService, private translate: TranslateService) {}
 
     ngOnInit(): void{
       this.emailForm = new FormGroup({
@@ -36,20 +37,26 @@ export class FooterComponent{
     }
     
 
-    onSubmit() {
-      if (this.emailForm.valid) {
-        this.emailService.sendEmail(this.emailForm.value).subscribe(
-          (response) => {
-            showAlert('Success', 'Email sent successfully!', 'success');
-            this.emailForm.reset();
-            console.log('Success:',response)
-          },
-          (error) => {
-            showAlert('Success', 'Email sent successfully!', 'success');
-            console.log('Error:',error)
-          }
-      );
-    } 
+    onSubmit(): void {
+      if (this.emailForm.invalid || this.sending) return;
+      this.sending = true;
+      this.emailService.sendEmail(this.emailForm.value).subscribe({
+        next: () => {
+          this.sending = false;
+          this.emailForm.reset();
+          this.alert('success');
+        },
+        error: (error) => {
+          // Se conserva lo escrito para que el usuario pueda reintentarlo o copiarlo
+          this.sending = false;
+          console.error('Error al enviar el email:', error);
+          this.alert('error');
+        },
+      });
     }
-    
+
+    private alert(kind: 'success' | 'error'): void {
+      const t = this.translate.instant([`contact.${kind}Title`, `contact.${kind}Text`]);
+      showAlert(t[`contact.${kind}Title`], t[`contact.${kind}Text`], kind);
+    }
 }
