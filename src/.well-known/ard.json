@@ -1,0 +1,19 @@
+{
+  "@context": "https://agenticresourcediscovery.org/context/v1",
+  "entries": [
+    {
+      "identifier": "urn:air:choreografkrakow.pl:site:roger-mena",
+      "displayName": "Roger Mena – Choreograf Kraków",
+      "type": "text/markdown",
+      "url": "https://www.choreografkrakow.pl/llms.txt",
+      "description": "Dance choreographer in Kraków: event choreography, first wedding dance coaching and private Latin dance lessons. Site in Polish, English and Spanish.",
+      "representativeQueries": [
+        "choreographer for a first wedding dance in Kraków",
+        "private salsa or bachata lessons in Kraków",
+        "Latin dance animation for a company event in Poland"
+      ],
+      "capabilities": ["event-choreography", "wedding-first-dance", "private-dance-lessons"],
+      "tags": ["dance", "choreography", "wedding", "Kraków", "salsa", "bachata"]
+    }
+  ]
+}
