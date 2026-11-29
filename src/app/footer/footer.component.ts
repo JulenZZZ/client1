@@ -16,6 +16,13 @@ import { showAlert } from '../services/alert.service';
 export class FooterComponent{
     title='footer-component';
     emailForm!: FormGroup;
+    year = new Date().getFullYear();
+
+    /** El campo se marca en rojo solo después de que el usuario lo haya tocado. */
+    invalid(name: string): boolean {
+      const c = this.emailForm.get(name);
+      return !!c && c.invalid && c.touched;
+    }
     
     constructor(private emailService: EmailService) {}
 
