@@ -48,6 +48,28 @@
 
     "blue":"I love collaborating on projects that generate a positive impact.",
     "blue2":"Wow your audience with your new skills.",
-    "blue3":"Let yourself be guided by an expert instructor while having a great time."
+    "blue3":"Let yourself be guided by an expert instructor while having a great time.",
 
+    "contact": {
+        "eyebrow": "Contact",
+        "title": "Let's Talk",
+        "phone": "Phone",
+        "formTitle": "Send me a message",
+        "required": "All fields are required.",
+        "name": "Name",
+        "namePh": "Your name",
+        "nameErr": "Please enter your name",
+        "email": "Email",
+        "emailPh": "you@example.com",
+        "emailErr": "Please enter a valid email",
+        "subject": "Subject",
+        "subjectPh": "Wedding, event, lessons…",
+        "subjectErr": "Please enter a subject",
+        "message": "Message",
+        "messagePh": "Tell me about your event: date, place, number of guests…",
+        "messageErr": "Please enter a message",
+        "send": "Send message",
+        "city": "Kraków, Poland",
+        "madeBy": "Made by"
+    }
 }

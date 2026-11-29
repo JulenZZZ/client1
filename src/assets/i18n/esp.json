@@ -51,6 +51,28 @@
 
     "blue":"Me encanta colaborar en proyectos que generen un impacto positivo.",
     "blue2":"Deja al público con la boca abierta con las nuevas habilidades que adquirirás.",
-    "blue3":"Dejate guiar por un instructor experto mientras pasas un excelente rato."
+    "blue3":"Dejate guiar por un instructor experto mientras pasas un excelente rato.",
 
+    "contact": {
+        "eyebrow": "Contacto",
+        "title": "Hablemos",
+        "phone": "Teléfono",
+        "formTitle": "Envíame un mensaje",
+        "required": "Todos los campos son obligatorios.",
+        "name": "Nombre",
+        "namePh": "Tu nombre",
+        "nameErr": "Escribe tu nombre",
+        "email": "Email",
+        "emailPh": "tu@ejemplo.com",
+        "emailErr": "Escribe un email válido",
+        "subject": "Asunto",
+        "subjectPh": "Boda, evento, clases…",
+        "subjectErr": "Escribe un asunto",
+        "message": "Mensaje",
+        "messagePh": "Cuéntame sobre tu evento: fecha, lugar, número de invitados…",
+        "messageErr": "Escribe un mensaje",
+        "send": "Enviar mensaje",
+        "city": "Cracovia, Polonia",
+        "madeBy": "Hecho por"
+    }
 }

@@ -7,8 +7,8 @@
             <div class="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-sky-400/10" aria-hidden="true"></div>
 
             <div class="relative">
-                <span class="text-sm font-bold uppercase tracking-widest text-blue-300">Contact</span>
-                <h2 class="mt-2 text-3xl md:text-4xl font-extrabold">Let's Talk</h2>
+                <span class="text-sm font-bold uppercase tracking-widest text-blue-300">{{'contact.eyebrow' | translate}}</span>
+                <h2 class="mt-2 text-3xl md:text-4xl font-extrabold">{{'contact.title' | translate}}</h2>
                 <p class="mt-4 text-gray-300 leading-relaxed">{{'reservatexto' | translate}}</p>
 
                 <ul class="mt-10 space-y-4">
@@ -40,7 +40,7 @@
                                 <svg class="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                             </span>
                             <span>
-                                <span class="block text-xs uppercase tracking-wider text-gray-400">Phone</span>
+                                <span class="block text-xs uppercase tracking-wider text-gray-400">{{'contact.phone' | translate}}</span>
                                 <span class="block font-semibold">+48 795 496 333</span>
                             </span>
                         </a>
@@ -51,41 +51,41 @@
 
         <!-- Formulario -->
         <form [formGroup]="emailForm" (ngSubmit)="onSubmit()" class="lg:col-span-3 p-8 md:p-12" novalidate>
-            <h3 class="text-2xl font-bold text-gray-900">Send me a message</h3>
-            <p class="mt-1 text-sm text-gray-600">All fields are required.</p>
+            <h3 class="text-2xl font-bold text-gray-900">{{'contact.formTitle' | translate}}</h3>
+            <p class="mt-1 text-sm text-gray-600">{{'contact.required' | translate}}</p>
 
             <div class="mt-8 grid gap-x-6 gap-y-1 sm:grid-cols-2">
                 <div>
-                    <label for="contact-name" class="mb-1.5 block text-sm font-semibold text-gray-700">Name</label>
-                    <input id="contact-name" type="text" formControlName="name" placeholder="Your name" autocomplete="name"
+                    <label for="contact-name" class="mb-1.5 block text-sm font-semibold text-gray-700">{{'contact.name' | translate}}</label>
+                    <input id="contact-name" type="text" formControlName="name" [placeholder]="'contact.namePh' | translate" autocomplete="name"
                         class="w-full rounded-lg border bg-gray-50 px-4 py-3 text-sm text-gray-900 transition focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 focus:outline-none"
                         [ngClass]="invalid('name') ? 'border-red-500' : 'border-gray-300'" />
-                    <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('name')">Please enter your name</p>
+                    <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('name')">{{'contact.nameErr' | translate}}</p>
                 </div>
                 <div>
-                    <label for="contact-email" class="mb-1.5 block text-sm font-semibold text-gray-700">Email</label>
-                    <input id="contact-email" type="email" formControlName="to" placeholder="you@example.com" autocomplete="email"
+                    <label for="contact-email" class="mb-1.5 block text-sm font-semibold text-gray-700">{{'contact.email' | translate}}</label>
+                    <input id="contact-email" type="email" formControlName="to" [placeholder]="'contact.emailPh' | translate" autocomplete="email"
                         class="w-full rounded-lg border bg-gray-50 px-4 py-3 text-sm text-gray-900 transition focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 focus:outline-none"
                         [ngClass]="invalid('to') ? 'border-red-500' : 'border-gray-300'" />
-                    <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('to')">Please enter a valid email</p>
+                    <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('to')">{{'contact.emailErr' | translate}}</p>
                 </div>
             </div>
 
-            <label for="contact-subject" class="mb-1.5 block text-sm font-semibold text-gray-700">Subject</label>
-            <input id="contact-subject" type="text" formControlName="subject" placeholder="Wedding, event, lessons…"
+            <label for="contact-subject" class="mb-1.5 block text-sm font-semibold text-gray-700">{{'contact.subject' | translate}}</label>
+            <input id="contact-subject" type="text" formControlName="subject" [placeholder]="'contact.subjectPh' | translate"
                 class="w-full rounded-lg border bg-gray-50 px-4 py-3 text-sm text-gray-900 transition focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 focus:outline-none"
                 [ngClass]="invalid('subject') ? 'border-red-500' : 'border-gray-300'" />
-            <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('subject')">Please enter a subject</p>
+            <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('subject')">{{'contact.subjectErr' | translate}}</p>
 
-            <label for="contact-body" class="mb-1.5 block text-sm font-semibold text-gray-700">Message</label>
-            <textarea id="contact-body" formControlName="body" rows="5" placeholder="Tell me about your event: date, place, number of guests…"
+            <label for="contact-body" class="mb-1.5 block text-sm font-semibold text-gray-700">{{'contact.message' | translate}}</label>
+            <textarea id="contact-body" formControlName="body" rows="5" [placeholder]="'contact.messagePh' | translate"
                 class="w-full resize-y rounded-lg border bg-gray-50 px-4 py-3 text-sm text-gray-900 transition focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 focus:outline-none"
                 [ngClass]="invalid('body') ? 'border-red-500' : 'border-gray-300'"></textarea>
-            <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('body')">Please enter a message</p>
+            <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('body')">{{'contact.messageErr' | translate}}</p>
 
             <button type="submit" [disabled]="emailForm.invalid"
                 class="mt-2 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-blue-700 px-8 py-3 text-sm font-bold tracking-wide text-white shadow-md transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 disabled:cursor-not-allowed disabled:bg-gray-500 disabled:shadow-none">
-                Send message
+                {{'contact.send' | translate}}
                 <svg class="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
             </button>
         </form>
@@ -112,12 +112,12 @@
         </div>
 
         <div>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-white">Contact</h2>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white">{{'contact.eyebrow' | translate}}</h2>
             <ul class="mt-4 space-y-1 text-sm">
                 <li><a href="tel:+48795496333" class="inline-block py-1.5 hover:text-blue-300 transition-colors">+48 795 496 333</a></li>
                 <li><a href="https://wa.me/48795496333" target="_blank" rel="noopener" class="inline-block py-1.5 hover:text-blue-300 transition-colors">WhatsApp</a></li>
                 <li><a href="mailto:rimf922@gmail.com" class="inline-block py-1.5 break-all hover:text-blue-300 transition-colors">rimf922&#64;gmail.com</a></li>
-                <li class="py-1.5 text-gray-400">Kraków, Polska</li>
+                <li class="py-1.5 text-gray-400">{{'contact.city' | translate}}</li>
             </ul>
         </div>
     </div>
@@ -125,7 +125,7 @@
     <div class="border-t border-white/10">
         <div class="mx-auto max-w-6xl px-4 py-6 pr-24 flex flex-col gap-2 text-sm text-gray-400 sm:flex-row sm:items-center sm:justify-between">
             <span>&copy; {{ year }} Roger Mena</span>
-            <span>Made by <a target="_blank" rel="noopener" href="https://jzulaika.com" class="inline-block py-1 text-blue-300 underline underline-offset-2 hover:text-white">Julen Zulaika</a></span>
+            <span>{{'contact.madeBy' | translate}} <a target="_blank" rel="noopener" href="https://jzulaika.com" class="inline-block py-1 text-blue-300 underline underline-offset-2 hover:text-white">Julen Zulaika</a></span>
         </div>
     </div>
 </footer>

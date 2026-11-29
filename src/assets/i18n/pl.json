@@ -47,7 +47,28 @@
     "aspects":"Moje kluczowe aspekty",
     "blue":"Uwielbiam współpracować przy projektach, które mają pozytywny wpływ.",
     "blue2":"Wpraw publiczność w zdumienie nowymi umiejętnościami, które zdobędziesz.",
-    "blue3":"Pozwól, aby wskazówki podpowiedział Ci doświadczony instruktor, i baw się świetnie."
+    "blue3":"Pozwól, aby wskazówki podpowiedział Ci doświadczony instruktor, i baw się świetnie.",
 
-
+    "contact": {
+        "eyebrow": "Kontakt",
+        "title": "Porozmawiajmy",
+        "phone": "Telefon",
+        "formTitle": "Wyślij wiadomość",
+        "required": "Wszystkie pola są wymagane.",
+        "name": "Imię",
+        "namePh": "Twoje imię",
+        "nameErr": "Podaj swoje imię",
+        "email": "E-mail",
+        "emailPh": "ty@przyklad.pl",
+        "emailErr": "Podaj poprawny adres e-mail",
+        "subject": "Temat",
+        "subjectPh": "Wesele, event, lekcje…",
+        "subjectErr": "Podaj temat",
+        "message": "Wiadomość",
+        "messagePh": "Opowiedz o swoim wydarzeniu: data, miejsce, liczba gości…",
+        "messageErr": "Napisz wiadomość",
+        "send": "Wyślij wiadomość",
+        "city": "Kraków, Polska",
+        "madeBy": "Wykonanie"
+    }
 }
