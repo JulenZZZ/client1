@@ -2,6 +2,7 @@ import { AfterViewInit, Component, DestroyRef, inject, OnInit } from '@angular/c
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
+import { SeoService } from './services/seo.service';
 // Solo los componentes de Flowbite que usa la web (carrusel, menú plegable y desplegable)
 import { initCarousels } from 'flowbite/lib/esm/components/carousel';
 import { initCollapses } from 'flowbite/lib/esm/components/collapse';
@@ -21,6 +22,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
+  private seo = inject(SeoService);
   /** Portada estática de index.html (fuera de Angular para que el LCP no espere al JS). */
   private hero = document.getElementById('hero-static');
   private initializedGallery: HTMLElement | null = null;
@@ -38,6 +40,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       .subscribe(e => {
         const path = e.urlAfterRedirects.split(/[?#]/)[0];
         const isHome = path === '/' || path === '/home';
+        this.seo.update(path);
         if (this.hero) this.hero.style.display = isHome ? '' : 'none';
         // El carrusel de la galería está en la home: se inicializa cuando se pinta
         // (solo una vez por cada vez que se pinta, para no duplicar eventos al navegar a #anclas)

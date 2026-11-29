@@ -2,7 +2,7 @@
 // retrasa la descarga del JS de Angular hasta que la imagen de portada (#hero-static) haya llegado,
 // para que en conexiones lentas la portada (LCP) no comparta ancho de banda con ~100 KB de JS.
 // Si la portada no está visible (otras rutas) o ya está en caché, el JS se carga inmediatamente.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const file = 'dist/tailwind-project/browser/index.html';
 let html = readFileSync(file, 'utf8');
@@ -50,4 +50,24 @@ const loader = `<script>
 
 html = html.replace('</body>', loader + '</body>');
 writeFileSync(file, html);
+
+// Un HTML estático por página de servicio con su título, descripción y canonical,
+// para que los buscadores los vean sin ejecutar JavaScript.
+const SITE = 'https://www.choreografkrakow.pl';
+const seo = JSON.parse(readFileSync('src/app/seo.json', 'utf8'));
+
+function replaceOnce(source, pattern, value) {
+  if (!pattern.test(source)) throw new Error(`postbuild: no se encontró ${pattern}`);
+  return source.replace(pattern, () => value);
+}
+
+for (const [route, { title, description }] of Object.entries(seo)) {
+  if (route === '/') continue;
+  let page = html;
+  page = replaceOnce(page, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  page = replaceOnce(page, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${description}">`);
+  page = replaceOnce(page, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}${route}">`);
+  mkdirSync(`dist/tailwind-project/browser${route}`, { recursive: true });
+  writeFileSync(`dist/tailwind-project/browser${route}/index.html`, page);
+}
 console.log(`postbuild: ${scripts.length} scripts y ${preloads.length} modulepreload diferidos hasta la portada`);
