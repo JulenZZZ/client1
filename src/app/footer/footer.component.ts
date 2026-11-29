@@ -17,10 +17,7 @@ export class FooterComponent{
     title='footer-component';
     emailForm!: FormGroup;
     
-    constructor(private emailService: EmailService) {
-      
-      
-    }
+    constructor(private emailService: EmailService) {}
 
     ngOnInit(): void{
       this.emailForm = new FormGroup({

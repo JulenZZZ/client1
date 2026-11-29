@@ -1,10 +1,13 @@
-<section  class="relative h-screen bg-cover bg-center" style="background-image: url('assets/3.png'); background-position: top  ;"> 
-    
-   
+<section class="relative h-screen overflow-hidden">
+    <img src="assets/hero-1280.webp"
+         srcset="assets/hero-800.webp 800w, assets/hero-1280.webp 1280w, assets/hero-1920.webp 1920w"
+         sizes="(max-aspect-ratio: 1/1) 120vh, 100vw"
+         width="1920" height="1610" fetchpriority="high"
+         alt="Roger Mena – choreograf"
+         class="absolute inset-0 w-full h-full object-cover object-top">
+
     <div class="absolute bottom-20 inset-x-0 flex justify-center">
-        <button  class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-400">
-          <a href="#contacto">{{'contact me' | translate}}</a>
-        </button>
+        <a href="#contacto" class="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800">{{'contact me' | translate}}</a>
       </div>
 
 </section>
@@ -14,7 +17,7 @@
       <div class="container mx-auto px-14 md:px-12 flex flex-col md:flex-row items-center justify-between">
           <!-- Contenedor del video (Columna izquierda) -->
           <div class=" md:w-full">
-                <video class="w-80 h-50 rounded-lg "  loop controls muted>
+                <video class="w-80 h-auto rounded-lg" width="464" height="848" loop controls muted playsinline preload="none" poster="assets/videos/videoRoger-poster.webp" aria-label="Roger Mena – video">
                   <source src="assets/videos/videoRoger.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
@@ -28,7 +31,7 @@
                 {{'about me' | translate}}
             </p>
               <p class="text-lg md:text-xl text-gray-600 mt-4">
-                {{'aboutme2' | translate}} <a href="https://djmikoteam.pl" target="_blank"><div class="text-blue-500 underline underline-offset-2">djmikoteam.pl</div></a>
+                {{'aboutme2' | translate}} <a href="https://djmikoteam.pl" target="_blank" rel="noopener"><span class="text-blue-700 underline underline-offset-2">djmikoteam.pl</span></a>
              </p>
           </div>
       </div>
@@ -54,16 +57,16 @@
           </p>
           <div class="mt-6">
             <a class="inline-flex rounded-lg bg-pink-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-sm ring-1 ring-pink-600 hover:bg-pink-700 hover:ring-pink-700"
-              href="/event">
+              routerLink="/event">
               {{'reserva' | translate}}
             </a>
           </div>
         </div>
         <!-- Imagen -->
         <div class="mt-12 sm:mt-6 lg:mt-0 flex justify-center">
-          <img loading="lazy" width="647" height="486"
+          <img loading="lazy" decoding="async" width="1000" height="750"
             class="w-full sm:max-w-full md:max-w-md lg:max-w-none h-auto rounded-xl shadow-2xl ring-1 ring-black ring-opacity-5"
-            src="assets/slide1.jpg">
+            src="assets/slide1.webp" alt="{{'service 1' | translate}}">
         </div>
       </div>
     </div>
@@ -73,9 +76,9 @@
       <div class="lg:mx-auto lg:grid lg:max-w-7xl lg:grid-cols-2 lg:gap-12 lg:px-8 flex flex-col">
         <!-- Imagen -->
         <div class="mt-12 sm:mt-6 lg:mt-0 flex justify-center">
-          <img loading="lazy" width="647" height="486"
+          <img loading="lazy" decoding="async" width="800" height="534"
             class="w-full sm:max-w-full md:max-w-md lg:max-w-none h-auto rounded-xl shadow-2xl ring-1 ring-black ring-opacity-5"
-            src="assets/boda.jpg">
+            src="assets/boda.webp" alt="{{'service 2' | translate}}">
         </div>
         <!-- Texto -->
         <div class="mx-auto max-w-xl px-6 lg:max-w-none lg:py-16 lg:px-0">
@@ -87,7 +90,7 @@
           </p>
           <div class="mt-6">
             <a class="inline-flex rounded-lg bg-pink-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-sm ring-1 ring-pink-600 hover:bg-pink-700 hover:ring-pink-700"
-              href="/dance">
+              routerLink="/dance">
               {{'reserva' | translate}}
             </a>
           </div>
@@ -108,16 +111,16 @@
           </p>
           <div class="mt-6">
             <a class="inline-flex rounded-lg bg-pink-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-sm ring-1 ring-pink-600 hover:bg-pink-700 hover:ring-pink-700"
-              href="/classes">
+              routerLink="/classes">
               {{'reserva' | translate}}
             </a>
           </div>
         </div>
         <!-- Imagen -->
         <div class="mt-12 sm:mt-6 lg:mt-0 flex justify-center">
-          <img loading="lazy" width="646" height="485"
+          <img loading="lazy" decoding="async" width="800" height="530"
             class="w-full sm:max-w-full md:max-w-md lg:max-w-none h-auto rounded-xl shadow-2xl ring-1 ring-black ring-opacity-5"
-            src="assets/baile.jpg">
+            src="assets/baile.webp" alt="{{'service 4' | translate}}">
         </div>
       </div>
     </div>
@@ -138,26 +141,26 @@
             <div class="relative h-96 overflow-hidden rounded-lg md:h-96">
                 
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                    <img src="assets/slide1.jpg" class="absolute inset-0 w-full h-full object-contain" alt="Slide 1">
+                    <img src="assets/slide1.webp" width="1000" height="750" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain" alt="Slide 1">
                 </div>
                
                 <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
-                    <img src="assets/slide2.png" class="absolute inset-0 w-full h-full object-contain" alt="Slide 2">
+                    <img src="assets/slide2.webp" width="1000" height="562" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain" alt="Slide 2">
                 </div>
                 <!-- Item 3 -->
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                    <img src="assets/slide3.jpg" class="absolute inset-0 w-full h-full object-contain" alt="Slide 3">
+                    <img src="assets/slide3.webp" width="750" height="913" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain" alt="Slide 3">
                 </div>
                 <!-- Item 4 -->
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                    <img src="assets/slide4.jpg" class="absolute inset-0 w-full h-full object-contain" alt="Slide 4">
+                    <img src="assets/slide4.webp" width="1000" height="750" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain" alt="Slide 4">
                 </div>
                 <!-- Item 5 -->
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                    <img src="assets/slide5.png" class="absolute inset-0 w-full h-full object-contain" alt="Slide 5">
+                    <img src="assets/slide5.webp" width="1000" height="555" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain" alt="Slide 5">
                 </div>
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                  <img src="assets/video2.png" class="absolute inset-0 w-full h-full object-contain" alt="video 2">
+                  <img src="assets/video2.webp" width="1000" height="551" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain" alt="Slide 6">
               </div>
             </div>
         
@@ -166,17 +169,17 @@
         
 
         
-        <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
+        <button type="button" aria-label="Previous slide" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
-                <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                <svg class="w-4 h-4 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
                 </svg>
                 <span class="sr-only">Previous</span>
             </span>
         </button>
-        <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
+        <button type="button" aria-label="Next slide" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
-                <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                <svg class="w-4 h-4 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
                 </svg>
                 <span class="sr-only">Next</span>

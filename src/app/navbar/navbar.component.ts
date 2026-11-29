@@ -28,5 +28,6 @@ import { TranslateModule, TranslateService } from "@ngx-translate/core";
         localStorage.setItem('lang', selectedLanguage);
 
         this.translateService.use(selectedLanguage);
+        document.documentElement.lang = selectedLanguage === 'esp' ? 'es' : selectedLanguage;
     }
   }

@@ -4,12 +4,12 @@
       <!-- Texto -->
       <div>
         <div class="pr-4 md:pr-12">
-          <p class="peer mb-6 text-gray-400">
+          <p class="peer mb-6 text-gray-600">
             {{'classes' | translate}}
           </p>
-          <p class="mb-6 text-gray-400">
+          <p class="mb-6 text-gray-600">
             {{'classes2' | translate}}          </p>
-          <h3 class="mb-4 font-semibold text-xl text-gray-400">{{'aspects' | translate}}</h3>
+          <h3 class="mb-4 font-semibold text-xl text-gray-600">{{'aspects' | translate}}</h3>
           <ul role="list" class="marker:text-sky-400 list-disc pl-5 space-y-3 text-slate-500">
             <li>{{'key4' | translate}}</li>
             <li>{{'key5' | translate}}</li>
@@ -27,7 +27,7 @@
           </h2>
         </div>
         <!-- Botón "RETURN TO HOME" -->
-        <a class="font-bold text-black text-sm flex mt-4 md:mt-2 mb-4 md:mb-8 items-center gap-2" href="">
+        <a class="font-bold text-black text-sm flex mt-4 md:mt-2 mb-4 md:mb-8 items-center gap-2" routerLink="/">
           <span>RETURN TO HOME</span>
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
@@ -35,7 +35,7 @@
         </a>
         <!-- Imagen (oculta en dispositivos pequeños) -->
         <div class="rounded-xl overflow-hidden hidden md:block">
-          <img src="https://picsum.photos/800/800" alt="">
+          <img src="https://picsum.photos/800/800" width="800" height="800" loading="lazy" decoding="async" alt="">
         </div>
       </div>
     </div>

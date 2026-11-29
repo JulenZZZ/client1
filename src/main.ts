@@ -1,29 +1,26 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { AppComponent } from './app/app.component';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { importProvidersFrom } from '@angular/core';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { provideRouter } from '@angular/router';
-import {routeConfig} from './app/app.routes';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { AppComponent } from './app/app.component';
+import { routeConfig } from './app/app.routes';
 
-export function createTranslateLoader(http:HttpClient){
+export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http);
 }
+
 bootstrapApplication(AppComponent, {
   providers: [
-    
-    provideRouter(routeConfig),
-    importProvidersFrom(HttpClientModule), // or provideHttpClient() in Angular v15
+    provideRouter(routeConfig, withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })),
+    provideHttpClient(),
     importProvidersFrom(TranslateModule.forRoot({
-        loader: {
-            provide: TranslateLoader,
-            useFactory: createTranslateLoader,
-            deps: [HttpClient]
-       }
-    }),
-
-)],
-
-})
+      loader: {
+        provide: TranslateLoader,
+        useFactory: createTranslateLoader,
+        deps: [HttpClient]
+      }
+    })),
+  ],
+}).catch(err => console.error(err));

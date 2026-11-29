@@ -1,24 +1,11 @@
-import { RouterModule, Routes } from '@angular/router';
-import { AppComponent } from './app.component';
-import { EventsComponent } from './servicios/events/events.component';
-import {ModuleWithProviders} from '@angular/core';
+import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
-import { ClassesComponent } from './servicios/classes/classes.component';
-import { DanceComponent } from './servicios/dance/dance.component';
 
 export const routeConfig: Routes = [
-    
-    { path: '', component: HomeComponent },
-    { path: 'home', component: HomeComponent },
-  { path: 'event', component: EventsComponent },
-  { path: 'classes', component: ClassesComponent },
-  { path: 'dance', component: DanceComponent },
-  { path: '**', redirectTo: '' } 
-   
+  { path: '', component: HomeComponent },
+  { path: 'home', component: HomeComponent },
+  { path: 'event', loadComponent: () => import('./servicios/events/events.component').then(m => m.EventsComponent) },
+  { path: 'classes', loadComponent: () => import('./servicios/classes/classes.component').then(m => m.ClassesComponent) },
+  { path: 'dance', loadComponent: () => import('./servicios/dance/dance.component').then(m => m.DanceComponent) },
+  { path: '**', redirectTo: '' }
 ];
-
-export const appRoutingProviders: any[] = [];
-
-export const routing: ModuleWithProviders<any> = RouterModule.forRoot(routeConfig);
-
-

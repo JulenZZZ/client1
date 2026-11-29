@@ -1,60 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
-  <title>Roger Mena</title>
+  <title>Roger Mena – Choreograf Kraków | Pierwszy taniec, lekcje tańca, eventy</title>
+  <meta name="description" content="Roger Mena – choreograf w Krakowie. Choreografia pierwszego tańca weselnego, prywatne lekcje tańca (salsa, bachata, merengue, reggaeton) i pokazy taneczne na eventy.">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#27374d">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="stylesheet" href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css"/>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css"/>
 
-  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700" rel="stylesheet" />
- 
-     
-  <style>
-      .gradient {
-        background: linear-gradient(90deg, #d53369 0%, #daae51 100%);
-      }
-      .blue{
-        background: rgb(183, 224, 255);
-      }
-      .yellow{
-        background: rgb(255, 245, 205);
-      }
-      .brown{
-        background: rgb(255, 207, 179);
-      }
-      .red{
-        background: rgb(231, 143, 129);
-      }
-  </style>
+  <!-- Fuente sin bloquear el renderizado -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;700&display=swap"></noscript>
 </head>
 <body>
-  <app-root></app-root>
+  <app-root>
+    <!-- Esqueleto estático de la portada: se pinta antes de que arranque Angular (mejora FCP/LCP). Angular lo sustituye al iniciar. -->
+    <div style="background:#27374d;height:80px"></div>
+    <div id="hero-skeleton" style="position:relative;height:100vh;overflow:hidden">
+      <img src="assets/hero-1280.webp"
+           srcset="assets/hero-800.webp 800w, assets/hero-1280.webp 1280w, assets/hero-1920.webp 1920w"
+           sizes="(max-aspect-ratio: 1/1) 120vh, 100vw"
+           width="1920" height="1610" fetchpriority="high" alt="Roger Mena – choreograf"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">
+    </div>
+    <script>
+      if (!/^\/(home)?$/.test(location.pathname)) document.getElementById('hero-skeleton').remove();
+    </script>
+  </app-root>
 
- <button id="scrollToTop" class="fixed bottom-5 right-5 bg-blue-500 text-white p-4 rounded-full shadow-lg transition-opacity opacity-0 hover:bg-blue-700">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 15l7-7 7 7"></path>
-        </svg>
-</button>
+  <button id="scrollToTop" type="button" aria-label="Scroll to top" class="fixed bottom-5 right-5 bg-blue-700 text-white p-4 rounded-full shadow-lg transition-opacity opacity-0 pointer-events-none hover:bg-blue-800">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 15l7-7 7 7"></path>
+    </svg>
+  </button>
 
   <script>
-    const scrollToTopBtn = document.getElementById("scrollToTop");
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > window.innerHeight) { 
-            scrollToTopBtn.classList.add("opacity-100");
-            scrollToTopBtn.classList.remove("opacity-0");
-        } else {
-            scrollToTopBtn.classList.add("opacity-0");
-            scrollToTopBtn.classList.remove("opacity-100");
-        }
-    });
-
-    scrollToTopBtn.addEventListener("click", () => {
+    (function () {
+      var btn = document.getElementById("scrollToTop");
+      var visible = false;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var show = window.scrollY > window.innerHeight;
+        if (show === visible) return;
+        visible = show;
+        btn.classList.toggle("opacity-100", show);
+        btn.classList.toggle("opacity-0", !show);
+        btn.classList.toggle("pointer-events-none", !show);
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      btn.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-</script>
+      });
+    })();
+  </script>
 </body>
 </html>

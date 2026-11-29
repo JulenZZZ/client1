@@ -1,34 +1,28 @@
-import { HttpClientModule } from '@angular/common/http';
-import { Component } from '@angular/core';
-import { RouterModule, RouterOutlet, ActivatedRoute } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, OnInit } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { initFlowbite } from 'flowbite';
-import { Tooltip, initTWE, Carousel } from 'tw-elements';
 import { NavbarComponent } from './navbar/navbar.component';
-import {  FooterComponent } from "./footer/footer.component";
-
-import { HomeComponent } from './home/home.component';
-
-
+import { FooterComponent } from './footer/footer.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HttpClientModule, TranslateModule, NavbarComponent, RouterModule,  FooterComponent, HomeComponent],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   title = 'tailwind-project';
 
-  constructor(private translateService: TranslateService){
+  constructor(private translateService: TranslateService) {
+    const lang = localStorage.getItem('lang') || 'pl';
     this.translateService.setDefaultLang('pl');
-    this.translateService.use(localStorage.getItem('lang') || 'pl');
+    this.translateService.use(lang);
+    document.documentElement.lang = lang === 'esp' ? 'es' : lang;
   }
 
   ngOnInit(): void {
     initFlowbite();
-    initTWE({ Tooltip });
-    initTWE({ Carousel });
   }
 }
