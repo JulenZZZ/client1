@@ -1,10 +1,13 @@
 <section class="relative h-screen overflow-hidden">
-    <img src="assets/hero-1280.webp"
-         srcset="assets/hero-800.webp 800w, assets/hero-1280.webp 1280w, assets/hero-1920.webp 1920w"
-         sizes="(max-aspect-ratio: 1/1) 120vh, 100vw"
-         width="1920" height="1610" fetchpriority="high"
-         alt="Roger Mena – choreograf"
-         class="absolute inset-0 w-full h-full object-cover object-top">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/hero-m-600.webp 600w, assets/hero-m-900.webp 900w" sizes="61vh">
+      <img src="assets/hero-1280.webp"
+           srcset="assets/hero-800.webp 800w, assets/hero-1280.webp 1280w, assets/hero-1920.webp 1920w"
+           sizes="(max-aspect-ratio: 1/1) 120vh, 100vw"
+           width="1920" height="1610" fetchpriority="high"
+           alt="Roger Mena – choreograf"
+           class="absolute inset-0 w-full h-full object-cover object-top">
+    </picture>
 
     <div class="absolute bottom-20 inset-x-0 flex justify-center">
         <a href="#contacto" class="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800">{{'contact me' | translate}}</a>
