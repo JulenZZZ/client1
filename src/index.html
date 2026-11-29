@@ -16,22 +16,24 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;700&display=swap"></noscript>
 </head>
 <body>
+  <!-- Portada estática fuera de Angular: se pinta en cuanto llega la imagen y Angular nunca la vuelve a pintar (LCP).
+       Queda detrás (z-index:-1) de la sección transparente de la portada; AppComponent la oculta en otras rutas y ajusta su "top" a la altura del navbar. -->
+  <div id="hero-static" style="position:absolute;top:80px;left:0;width:100%;height:100vh;overflow:hidden;z-index:-1">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/hero-m-600.webp 600w, assets/hero-m-750.webp 750w, assets/hero-m-900.webp 900w" sizes="100vw">
+      <img src="assets/hero-1280.webp"
+           srcset="assets/hero-800.webp 800w, assets/hero-1280.webp 1280w, assets/hero-1920.webp 1920w"
+           sizes="(max-aspect-ratio: 1/1) 120vh, 100vw"
+           width="1920" height="1610" fetchpriority="high" alt="Roger Mena – choreograf"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">
+    </picture>
+  </div>
+  <script>
+    if (!/^\/(home)?$/.test(location.pathname)) document.getElementById('hero-static').style.display = 'none';
+  </script>
+
   <app-root>
-    <!-- Esqueleto estático de la portada: se pinta antes de que arranque Angular (mejora FCP/LCP). Angular lo sustituye al iniciar. -->
     <div style="background:#27374d;height:80px"></div>
-    <div id="hero-skeleton" style="position:relative;height:100vh;overflow:hidden">
-      <picture>
-        <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/hero-m-600.webp 600w, assets/hero-m-900.webp 900w" sizes="100vw">
-        <img src="assets/hero-1280.webp"
-             srcset="assets/hero-800.webp 800w, assets/hero-1280.webp 1280w, assets/hero-1920.webp 1920w"
-             sizes="(max-aspect-ratio: 1/1) 120vh, 100vw"
-             width="1920" height="1610" fetchpriority="high" alt="Roger Mena – choreograf"
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">
-      </picture>
-    </div>
-    <script>
-      if (!/^\/(home)?$/.test(location.pathname)) document.getElementById('hero-skeleton').remove();
-    </script>
   </app-root>
 
   <button id="scrollToTop" type="button" aria-label="Scroll to top" class="fixed bottom-5 right-5 bg-blue-700 text-white p-4 rounded-full shadow-lg transition-opacity opacity-0 pointer-events-none hover:bg-blue-800">

@@ -1,13 +1,5 @@
 <section class="relative h-screen overflow-hidden">
-    <picture>
-      <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/hero-m-600.webp 600w, assets/hero-m-900.webp 900w" sizes="100vw">
-      <img src="assets/hero-1280.webp"
-           srcset="assets/hero-800.webp 800w, assets/hero-1280.webp 1280w, assets/hero-1920.webp 1920w"
-           sizes="(max-aspect-ratio: 1/1) 120vh, 100vw"
-           width="1920" height="1610" fetchpriority="high"
-           alt="Roger Mena – choreograf"
-           class="absolute inset-0 w-full h-full object-cover object-top">
-    </picture>
+    <!-- La imagen de portada vive en index.html (#hero-static) detrás de esta sección transparente. -->
 
     <div class="absolute bottom-20 inset-x-0 flex justify-center">
         <a href="#contacto" class="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800">{{'contact me' | translate}}</a>
@@ -69,7 +61,7 @@
         <div class="mt-12 sm:mt-6 lg:mt-0 flex justify-center">
           <img loading="lazy" decoding="async" width="1000" height="750"
             class="w-full sm:max-w-full md:max-w-md lg:max-w-none h-auto rounded-xl shadow-2xl ring-1 ring-black ring-opacity-5"
-            src="assets/slide1.webp" alt="{{'service 1' | translate}}">
+            src="assets/slide1.webp" srcset="assets/slide1-480.webp 480w, assets/slide1-720.webp 720w, assets/slide1.webp 1000w" sizes="(min-width: 1024px) 584px, (min-width: 768px) 448px, 100vw" alt="{{'service 1' | translate}}">
         </div>
       </div>
     </div>
@@ -81,7 +73,7 @@
         <div class="mt-12 sm:mt-6 lg:mt-0 flex justify-center">
           <img loading="lazy" decoding="async" width="800" height="534"
             class="w-full sm:max-w-full md:max-w-md lg:max-w-none h-auto rounded-xl shadow-2xl ring-1 ring-black ring-opacity-5"
-            src="assets/boda.webp" alt="{{'service 2' | translate}}">
+            src="assets/boda.webp" srcset="assets/boda-480.webp 480w, assets/boda-720.webp 720w, assets/boda.webp 800w" sizes="(min-width: 1024px) 584px, (min-width: 768px) 448px, 100vw" alt="{{'service 2' | translate}}">
         </div>
         <!-- Texto -->
         <div class="mx-auto max-w-xl px-6 lg:max-w-none lg:py-16 lg:px-0">
@@ -123,7 +115,7 @@
         <div class="mt-12 sm:mt-6 lg:mt-0 flex justify-center">
           <img loading="lazy" decoding="async" width="800" height="530"
             class="w-full sm:max-w-full md:max-w-md lg:max-w-none h-auto rounded-xl shadow-2xl ring-1 ring-black ring-opacity-5"
-            src="assets/baile.webp" alt="{{'service 4' | translate}}">
+            src="assets/baile.webp" srcset="assets/baile-480.webp 480w, assets/baile-720.webp 720w, assets/baile.webp 800w" sizes="(min-width: 1024px) 584px, (min-width: 768px) 448px, 100vw" alt="{{'service 4' | translate}}">
         </div>
       </div>
     </div>

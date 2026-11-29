@@ -1,7 +1,11 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AfterViewInit, Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { initFlowbite } from 'flowbite';
+import { filter } from 'rxjs';
+// Solo los componentes de Flowbite que usa la web (carrusel, menú plegable y desplegable)
+import { initCarousels } from 'flowbite/lib/esm/components/carousel';
+import { initCollapses } from 'flowbite/lib/esm/components/collapse';
+import { initDropdowns } from 'flowbite/lib/esm/components/dropdown';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
 
@@ -12,8 +16,14 @@ import { FooterComponent } from './footer/footer.component';
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit {
   title = 'tailwind-project';
+
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
+  /** Portada estática de index.html (fuera de Angular para que el LCP no espere al JS). */
+  private hero = document.getElementById('hero-static');
+  private initializedGallery: HTMLElement | null = null;
 
   constructor(private translateService: TranslateService) {
     const lang = localStorage.getItem('lang') || 'pl';
@@ -23,6 +33,36 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    initFlowbite();
+    const sub = this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe(e => {
+        const path = e.urlAfterRedirects.split(/[?#]/)[0];
+        const isHome = path === '/' || path === '/home';
+        if (this.hero) this.hero.style.display = isHome ? '' : 'none';
+        // El carrusel de la galería está en la home: se inicializa cuando se pinta
+        // (solo una vez por cada vez que se pinta, para no duplicar eventos al navegar a #anclas)
+        if (isHome) setTimeout(() => {
+          const gallery = document.getElementById('gallery');
+          if (gallery && gallery !== this.initializedGallery) {
+            this.initializedGallery = gallery;
+            initCarousels();
+          }
+        });
+      });
+    this.destroyRef.onDestroy(() => sub.unsubscribe());
+  }
+
+  ngAfterViewInit(): void {
+    // Navbar (menú plegable y desplegable de servicios): siempre presente, se inicializa una sola vez
+    initCollapses();
+    initDropdowns();
+
+    // Mantiene la portada justo debajo del navbar aunque cambie su altura (p. ej. menú móvil abierto)
+    const nav = document.querySelector('nav');
+    if (!nav || !this.hero) return;
+    const hero = this.hero;
+    const ro = new ResizeObserver(() => (hero.style.top = nav.offsetHeight + 'px'));
+    ro.observe(nav);
+    this.destroyRef.onDestroy(() => ro.disconnect());
   }
 }
