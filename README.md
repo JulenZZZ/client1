@@ -13,7 +13,7 @@ Website for a Kraków-based choreographer offering event choreography, first wed
 
 - **Three languages:** Polish (default), English and Spanish, switchable from the navbar. The choice is remembered in `localStorage`.
 - **Pages:** home (hero, about, services, gallery carousel, contact) plus one page per service: events (`/event`), first wedding dance (`/dance`) and private classes (`/classes`).
-- **Contact form:** an Angular Reactive Form with validation that sends emails through a separate ASP.NET mailing API hosted on Heroku.
+- **Contact form:** an Angular Reactive Form with validation, translated labels and error messages, and an anti-spam honeypot field. It sends messages through a separate ASP.NET mailing API on Azure and tells the visitor clearly whether sending succeeded or failed.
 - **Responsive:** a dedicated portrait hero image for phones, and `srcset` on every image.
 - **Accessible and SEO-ready:** alt texts, ARIA labels, AA contrast, `<main>` landmark, meta description, `robots.txt` and `sitemap.xml`.
 
@@ -48,7 +48,7 @@ The main techniques behind these scores:
 | Styling | Tailwind CSS 3 + Flowbite |
 | i18n | `@ngx-translate/core` with JSON files in `src/assets/i18n` |
 | Alerts | SweetAlert2 |
-| Hosting | Vercel (frontend), Heroku (mailing API) |
+| Hosting | Vercel (frontend), Azure App Service (mailing API) |
 
 ## Project structure
 
@@ -63,9 +63,9 @@ src/
 │   ├── app.routes.ts       # Routes (service pages are lazy-loaded)
 │   ├── navbar/             # Navigation + language selector
 │   ├── home/               # Home page
-│   ├── footer/             # Contact form + footer
+│   ├── footer/             # Contact section, form + footer
 │   ├── servicios/          # events / dance / classes pages
-│   └── services/           # Email API service, alert helper
+│   └── services/           # Email API client, SEO, alert helper
 └── assets/
     ├── i18n/               # pl.json, en.json, esp.json
     ├── videos/             # MP4 videos + WebP posters
@@ -107,7 +107,38 @@ npm test
 
 Every push to `main` deploys automatically to Vercel. `vercel.json` sets the build command (`npm run build`) and the cache headers.
 
-The contact form posts to an external mailing API (`src/app/services/email.service.ts`), deployed separately on Heroku.
+### Mailing API
+
+The contact form posts to a separate ASP.NET API (repository `JulenZZZ/MailingApi`, private). The API address is set in `src/app/services/email.service.ts`.
+
+| | |
+|---|---|
+| URL | `https://choreograf-mailing-api.azurewebsites.net` (`POST /api/email/send`, health check `GET /`) |
+| Hosting | Azure App Service, F1 (free) Linux plan, region Poland Central, resource group `mailing-api-rg` |
+| Runtime | .NET 10 |
+| Sending | Gmail SMTP with an app password. Messages arrive at `rimf922@gmail.com`; the visitor is set as Reply-To. |
+| Protection | Field validation, honeypot field (`website`), 5 requests per 10 minutes per IP, CORS limited to the site's domains |
+
+Configuration lives in the App Service environment variables, never in the code:
+
+| Variable | Purpose |
+|---|---|
+| `Mail__SmtpUser` | Gmail account that sends the emails |
+| `Mail__SmtpPassword` | Gmail app password for that account |
+| `Mail__To` | Recipient(s), comma-separated |
+| `Cors__Origins` | Optional: overrides the allowed origins in `appsettings.json` |
+
+The free plan puts the API to sleep after about 20 minutes without traffic. To hide the cold start, the site sends a warm-up request to `GET /` when the visitor scrolls near the contact form.
+
+To redeploy the API after changing it:
+
+```bash
+dotnet publish -c Release -o publish
+# zip the contents of publish/ into api.zip, then:
+az webapp deploy -g mailing-api-rg -n choreograf-mailing-api --src-path api.zip --type zip
+```
+
+If sending fails, the form shows an error with the WhatsApp number and email address, so no enquiry is lost silently. Check the API logs with `az webapp log tail -g mailing-api-rg -n choreograf-mailing-api`.
 
 ## Author
 
