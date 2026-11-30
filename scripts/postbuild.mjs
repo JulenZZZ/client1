@@ -38,12 +38,27 @@ const loader = `<script>
     s.textContent = entries.map(function (e) { return 'await import("./' + e + '");'; }).join('');
     document.body.appendChild(s);
   }
+  // Espera a que la portada esté PINTADA (no solo descargada): si el JS empieza antes del pintado,
+  // Lighthouse lo cuenta como parte del LCP y en móvil lo infla en más de 1 s.
   var wrap = document.getElementById('hero-static');
   var img = wrap && wrap.style.display !== 'none' && wrap.querySelector('img');
-  if (!img || img.complete) return start();
-  img.addEventListener('load', start);
+  if (!img) return start();
   img.addEventListener('error', start);
   setTimeout(start, 2500);
+  var types = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes;
+  if (types && types.indexOf('largest-contentful-paint') !== -1) {
+    // Chrome/Edge/Firefox: el navegador avisa cuando la portada se ha pintado como elemento LCP
+    new PerformanceObserver(function (list) {
+      if (list.getEntries().some(function (e) { return e.element === img; })) start();
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+    // Si otro elemento fuera el LCP, no esperar más de 1 s tras la descarga
+    if (img.complete) setTimeout(start, 1000); else img.addEventListener('load', function () { setTimeout(start, 1000); });
+  } else {
+    // Safari: doble rAF tras decodificar (el segundo llega cuando la imagen ya se ha pintado)
+    var go = function () { requestAnimationFrame(function () { requestAnimationFrame(start); }); setTimeout(start, 400); };
+    var afterLoad = function () { img.decode ? img.decode().then(go, go) : go(); };
+    if (img.complete) afterLoad(); else img.addEventListener('load', afterLoad);
+  }
 })();
 </script>
 `;
