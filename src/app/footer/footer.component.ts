@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy } from "@angular/core";
 import { FormsModule, ReactiveFormsModule,FormGroup, FormControl, Validators, FormBuilder } from "@angular/forms";
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RouterModule, RouterOutlet } from "@angular/router";
@@ -13,7 +13,8 @@ import { showAlert } from '../services/alert.service';
 
   })
 
-export class FooterComponent{
+export class FooterComponent implements AfterViewInit, OnDestroy {
+    private observer?: IntersectionObserver;
     title='footer-component';
     emailForm!: FormGroup;
     year = new Date().getFullYear();
@@ -33,9 +34,27 @@ export class FooterComponent{
         name: new FormControl('', Validators.required),
         subject: new FormControl('', Validators.required),
         body: new FormControl('', Validators.required),
+        website: new FormControl(''), // honeypot anti-spam: oculto, los humanos lo dejan vacío
       });
     }
     
+
+    ngAfterViewInit(): void {
+      // Despierta la API cuando el formulario está a punto de verse
+      const form = document.getElementById('contacto');
+      if (!form || !('IntersectionObserver' in window)) return this.emailService.warmUp();
+      this.observer = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          this.emailService.warmUp();
+          this.observer?.disconnect();
+        }
+      }, { rootMargin: '1500px 0px' });
+      this.observer.observe(form);
+    }
+
+    ngOnDestroy(): void {
+      this.observer?.disconnect();
+    }
 
     onSubmit(): void {
       if (this.emailForm.invalid || this.sending) return;

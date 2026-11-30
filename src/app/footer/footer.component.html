@@ -50,7 +50,7 @@
         </div>
 
         <!-- Formulario -->
-        <form [formGroup]="emailForm" (ngSubmit)="onSubmit()" class="lg:col-span-3 p-8 md:p-12" novalidate>
+        <form [formGroup]="emailForm" (ngSubmit)="onSubmit()" class="relative lg:col-span-3 p-8 md:p-12" novalidate>
             <h3 class="text-2xl font-bold text-gray-900">{{'contact.formTitle' | translate}}</h3>
             <p class="mt-1 text-sm text-gray-600">{{'contact.required' | translate}}</p>
 
@@ -82,6 +82,12 @@
                 class="w-full resize-y rounded-lg border bg-gray-50 px-4 py-3 text-sm text-gray-900 transition focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 focus:outline-none"
                 [ngClass]="invalid('body') ? 'border-red-500' : 'border-gray-300'"></textarea>
             <p class="h-6 pt-1 text-xs text-red-700 transition-opacity" [class.opacity-0]="!invalid('body')">{{'contact.messageErr' | translate}}</p>
+
+            <!-- Trampa para bots: invisible para personas -->
+            <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input id="contact-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+            </div>
 
             <button type="submit" [disabled]="emailForm.invalid || sending"
                 class="mt-2 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-blue-700 px-8 py-3 text-sm font-bold tracking-wide text-white shadow-md transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 disabled:cursor-not-allowed disabled:bg-gray-500 disabled:shadow-none">
