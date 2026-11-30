@@ -31,7 +31,7 @@ PageSpeed Insights scores **100** in Performance, Accessibility, Best Practices 
 The main techniques behind these scores:
 
 - **Static hero outside Angular:** the hero image is in `src/index.html` (`#hero-static`), not in a component. The browser paints it as soon as it arrives, and Angular never re-renders it. `AppComponent` hides it on other routes and keeps it aligned below the navbar.
-- **JS loaded after the hero:** `scripts/postbuild.mjs` rewrites the built `index.html` so Angular's bundles start downloading only once the hero image has loaded (2.5 s at most). On slow connections the LCP image gets the full bandwidth.
+- **JS loaded after the hero is painted:** `scripts/postbuild.mjs` rewrites the built `index.html` so Angular's bundles start downloading only once the hero image has been *painted*, not just downloaded (2.5 s at most). It uses the browser's LCP API, with a double `requestAnimationFrame` fallback for Safari. On slow connections the LCP image gets the full bandwidth, and Lighthouse doesn't count the JS as part of the LCP.
 - **WebP images** in several sizes (480/720/full) with `srcset`/`sizes`, `loading="lazy"` below the fold, and explicit `width`/`height` to avoid layout shifts.
 - **Lean bundles:**
   - Only the Flowbite components in use (carousel, collapse, dropdown) are imported.
